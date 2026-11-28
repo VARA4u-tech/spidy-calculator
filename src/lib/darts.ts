@@ -4,6 +4,11 @@
  * PDC double-out rules, checkout suggestions, bust checks, and 3-dart averages.
  */
 
+/** Standard clockwise dartboard sequence starting at 12 o'clock (20). */
+export const DARTBOARD_SECTORS = [
+  20, 1, 18, 4, 13, 6, 10, 15, 2, 17, 3, 19, 7, 16, 8, 11, 14, 9, 12, 5,
+] as const;
+
 export interface DartThrow {
   multiplier: 1 | 2 | 3;
   segment: number; // 0 to 25 (25 is outer bull, D25 is inner bull)
