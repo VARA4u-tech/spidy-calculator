@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { convertUnits, CATEGORY_MAP, type UnitCategory } from "@/lib/conversions";
 import { playClickSound } from "@/lib/sounds";
+import { ComicNumberField } from "@/components/ui/ComicNumberField";
 import { Ruler, Scale, Box, Thermometer, Gauge, Clock, ArrowLeftRight } from "lucide-react";
 
 export interface ConvertersCalculatorProps {
@@ -99,14 +100,13 @@ export function ConvertersCalculator({
         <div className="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] items-center gap-4">
           {/* FROM */}
           <div className="space-y-2">
-            <label className="font-comic text-xs font-bold uppercase text-ink">
-              From Value & Unit
-            </label>
-            <input
-              type="number"
+            <ComicNumberField
+              label="From Value & Unit"
               value={inputValue}
-              onChange={(e) => setInputValue(e.target.value)}
-              className="w-full rounded-xl border-3 border-ink bg-parchment px-4 py-3 font-mono text-xl font-bold text-ink shadow-[3px_3px_0_0_var(--ink)] outline-none focus:bg-white"
+              onChange={setInputValue}
+              step={1}
+              allowNegative={activeTab === "temperature"}
+              quickAddChips={activeTab === "temperature" ? [-10, -1, 1, 10] : [1, 10, 50, 100]}
             />
             <select
               value={fromUnit}
