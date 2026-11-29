@@ -8,6 +8,7 @@ import {
   solveQuadraticEquation,
 } from "@/lib/maths-advanced";
 import { playClickSound } from "@/lib/sounds";
+import { ComicNumberField } from "@/components/ui/ComicNumberField";
 import { Divide, Ratio, Hash, ShieldCheck, Variable } from "lucide-react";
 
 export type MathsTabMode = "fractions" | "ratios" | "lcmgcd" | "primes" | "algebra";
@@ -120,21 +121,27 @@ export function MathsCalculator({ activeMode }: MathsCalculatorProps = {}) {
 
               <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 py-4">
                 {/* Fraction 1 */}
-                <div className="flex flex-col items-center gap-1.5 w-24 sm:w-28">
-                  <input
-                    type="number"
+                <div className="flex flex-col items-stretch gap-2 w-36 sm:w-44">
+                  <ComicNumberField
+                    ariaLabel="Fraction 1 Numerator"
                     value={f1Num}
-                    onChange={(e) => setF1Num(e.target.value)}
-                    className="w-full text-center rounded-xl border-3 border-ink bg-paper text-ink py-2 font-mono text-xl sm:text-2xl font-black shadow-[3px_3px_0_0_var(--ink)] focus:outline-none focus:bg-white focus:ring-2 focus:ring-mustard"
-                    aria-label="Fraction 1 Numerator"
+                    onChange={setF1Num}
+                    step={1}
+                    allowNegative
+                    allowDecimal={false}
+                    compact
+                    align="center"
                   />
                   <div className="w-full h-1.5 bg-ink rounded-full" />
-                  <input
-                    type="number"
+                  <ComicNumberField
+                    ariaLabel="Fraction 1 Denominator"
                     value={f1Den}
-                    onChange={(e) => setF1Den(e.target.value)}
-                    className="w-full text-center rounded-xl border-3 border-ink bg-paper text-ink py-2 font-mono text-xl sm:text-2xl font-black shadow-[3px_3px_0_0_var(--ink)] focus:outline-none focus:bg-white focus:ring-2 focus:ring-mustard"
-                    aria-label="Fraction 1 Denominator"
+                    onChange={setF1Den}
+                    step={1}
+                    min={1}
+                    allowDecimal={false}
+                    compact
+                    align="center"
                   />
                 </div>
 
@@ -148,7 +155,7 @@ export function MathsCalculator({ activeMode }: MathsCalculatorProps = {}) {
                         playClickSound();
                         setFractionOp(op);
                       }}
-                      className={`h-11 w-11 rounded-xl border-3 border-ink font-comic text-xl font-black shadow-[2px_2px_0_0_var(--ink)] transition-all ${
+                      className={`h-11 w-11 rounded-xl border-3 border-ink font-comic text-xl font-black shadow-[2px_2px_0_0_var(--ink)] transition-all cursor-pointer ${
                         fractionOp === op
                           ? "bg-hero-red text-paper -translate-y-0.5"
                           : "bg-paper text-ink hover:bg-mustard"
@@ -160,21 +167,27 @@ export function MathsCalculator({ activeMode }: MathsCalculatorProps = {}) {
                 </div>
 
                 {/* Fraction 2 */}
-                <div className="flex flex-col items-center gap-1.5 w-24 sm:w-28">
-                  <input
-                    type="number"
+                <div className="flex flex-col items-stretch gap-2 w-36 sm:w-44">
+                  <ComicNumberField
+                    ariaLabel="Fraction 2 Numerator"
                     value={f2Num}
-                    onChange={(e) => setF2Num(e.target.value)}
-                    className="w-full text-center rounded-xl border-3 border-ink bg-paper text-ink py-2 font-mono text-xl sm:text-2xl font-black shadow-[3px_3px_0_0_var(--ink)] focus:outline-none focus:bg-white focus:ring-2 focus:ring-mustard"
-                    aria-label="Fraction 2 Numerator"
+                    onChange={setF2Num}
+                    step={1}
+                    allowNegative
+                    allowDecimal={false}
+                    compact
+                    align="center"
                   />
                   <div className="w-full h-1.5 bg-ink rounded-full" />
-                  <input
-                    type="number"
+                  <ComicNumberField
+                    ariaLabel="Fraction 2 Denominator"
                     value={f2Den}
-                    onChange={(e) => setF2Den(e.target.value)}
-                    className="w-full text-center rounded-xl border-3 border-ink bg-paper text-ink py-2 font-mono text-xl sm:text-2xl font-black shadow-[3px_3px_0_0_var(--ink)] focus:outline-none focus:bg-white focus:ring-2 focus:ring-mustard"
-                    aria-label="Fraction 2 Denominator"
+                    onChange={setF2Den}
+                    step={1}
+                    min={1}
+                    allowDecimal={false}
+                    compact
+                    align="center"
                   />
                 </div>
               </div>
@@ -242,41 +255,30 @@ export function MathsCalculator({ activeMode }: MathsCalculatorProps = {}) {
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <label className="block space-y-1">
-                  <span className="font-comic text-xs font-bold uppercase text-ink">
-                    Antecedent (A)
-                  </span>
-                  <input
-                    type="number"
-                    value={ratioA}
-                    onChange={(e) => setRatioA(e.target.value)}
-                    className="w-full rounded-xl border-3 border-ink bg-parchment px-4 py-3 font-mono text-lg font-bold text-ink shadow-[3px_3px_0_0_var(--ink)]"
-                  />
-                </label>
+                <ComicNumberField
+                  label="Antecedent (A)"
+                  value={ratioA}
+                  onChange={setRatioA}
+                  step={1}
+                  min={1}
+                />
 
-                <label className="block space-y-1">
-                  <span className="font-comic text-xs font-bold uppercase text-ink">
-                    Consequent (B)
-                  </span>
-                  <input
-                    type="number"
-                    value={ratioB}
-                    onChange={(e) => setRatioB(e.target.value)}
-                    className="w-full rounded-xl border-3 border-ink bg-parchment px-4 py-3 font-mono text-lg font-bold text-ink shadow-[3px_3px_0_0_var(--ink)]"
-                  />
-                </label>
+                <ComicNumberField
+                  label="Consequent (B)"
+                  value={ratioB}
+                  onChange={setRatioB}
+                  step={1}
+                  min={1}
+                />
 
-                <label className="block space-y-1">
-                  <span className="font-comic text-xs font-bold uppercase text-ink">
-                    Divide Total Sum
-                  </span>
-                  <input
-                    type="number"
-                    value={ratioTotal}
-                    onChange={(e) => setRatioTotal(e.target.value)}
-                    className="w-full rounded-xl border-3 border-ink bg-parchment px-4 py-3 font-mono text-lg font-bold text-ink shadow-[3px_3px_0_0_var(--ink)]"
-                  />
-                </label>
+                <ComicNumberField
+                  label="Divide Total Sum"
+                  value={ratioTotal}
+                  onChange={setRatioTotal}
+                  step={10}
+                  min={0}
+                  quickAddChips={[10, 50, 100]}
+                />
               </div>
 
               {err ? (
@@ -335,37 +337,32 @@ export function MathsCalculator({ activeMode }: MathsCalculatorProps = {}) {
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <label className="block space-y-1">
-                  <span className="font-comic text-xs font-bold uppercase text-ink">Number 1</span>
-                  <input
-                    type="number"
-                    value={numA}
-                    onChange={(e) => setNumA(e.target.value)}
-                    className="w-full rounded-xl border-3 border-ink bg-parchment px-4 py-3 font-mono text-lg font-bold text-ink shadow-[3px_3px_0_0_var(--ink)]"
-                  />
-                </label>
+                <ComicNumberField
+                  label="Number 1"
+                  value={numA}
+                  onChange={setNumA}
+                  step={1}
+                  min={1}
+                  allowDecimal={false}
+                />
 
-                <label className="block space-y-1">
-                  <span className="font-comic text-xs font-bold uppercase text-ink">Number 2</span>
-                  <input
-                    type="number"
-                    value={numB}
-                    onChange={(e) => setNumB(e.target.value)}
-                    className="w-full rounded-xl border-3 border-ink bg-parchment px-4 py-3 font-mono text-lg font-bold text-ink shadow-[3px_3px_0_0_var(--ink)]"
-                  />
-                </label>
+                <ComicNumberField
+                  label="Number 2"
+                  value={numB}
+                  onChange={setNumB}
+                  step={1}
+                  min={1}
+                  allowDecimal={false}
+                />
 
-                <label className="block space-y-1">
-                  <span className="font-comic text-xs font-bold uppercase text-ink">
-                    Number 3 (Optional)
-                  </span>
-                  <input
-                    type="number"
-                    value={numC}
-                    onChange={(e) => setNumC(e.target.value)}
-                    className="w-full rounded-xl border-3 border-ink bg-parchment px-4 py-3 font-mono text-lg font-bold text-ink shadow-[3px_3px_0_0_var(--ink)]"
-                  />
-                </label>
+                <ComicNumberField
+                  label="Number 3 (Optional)"
+                  value={numC}
+                  onChange={setNumC}
+                  step={1}
+                  min={0}
+                  allowDecimal={false}
+                />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -414,17 +411,17 @@ export function MathsCalculator({ activeMode }: MathsCalculatorProps = {}) {
                 </p>
               </div>
 
-              <label className="block max-w-sm space-y-1">
-                <span className="font-comic text-xs font-bold uppercase text-ink">
-                  Enter Integer
-                </span>
-                <input
-                  type="number"
+              <div className="max-w-sm">
+                <ComicNumberField
+                  label="Enter Integer"
                   value={primeInput}
-                  onChange={(e) => setPrimeInput(e.target.value)}
-                  className="w-full rounded-xl border-3 border-ink bg-parchment px-4 py-3 font-mono text-xl font-bold text-ink shadow-[3px_3px_0_0_var(--ink)]"
+                  onChange={setPrimeInput}
+                  step={1}
+                  min={1}
+                  allowDecimal={false}
+                  quickAddChips={[1, 10, 100]}
                 />
-              </label>
+              </div>
 
               <div
                 className={`rounded-xl border-4 border-ink p-5 shadow-[4px_4px_0_0_var(--ink)] ${
@@ -511,34 +508,37 @@ export function MathsCalculator({ activeMode }: MathsCalculatorProps = {}) {
 
                 return (
                   <div className="space-y-4">
-                    <div className="grid grid-cols-3 gap-3">
-                      <label className="block space-y-1">
-                        <span className="font-comic text-xs font-bold text-ink">Coefficient a</span>
-                        <input
-                          type="number"
-                          value={linA}
-                          onChange={(e) => setLinA(e.target.value)}
-                          className="w-full rounded-xl border-3 border-ink bg-paper p-2.5 font-mono text-center font-bold text-ink shadow-[2px_2px_0_0_var(--ink)] focus:outline-none focus:bg-white"
-                        />
-                      </label>
-                      <label className="block space-y-1">
-                        <span className="font-comic text-xs font-bold text-ink">Constant b</span>
-                        <input
-                          type="number"
-                          value={linB}
-                          onChange={(e) => setLinB(e.target.value)}
-                          className="w-full rounded-xl border-3 border-ink bg-paper p-2.5 font-mono text-center font-bold text-ink shadow-[2px_2px_0_0_var(--ink)] focus:outline-none focus:bg-white"
-                        />
-                      </label>
-                      <label className="block space-y-1">
-                        <span className="font-comic text-xs font-bold text-ink">Equals c</span>
-                        <input
-                          type="number"
-                          value={linC}
-                          onChange={(e) => setLinC(e.target.value)}
-                          className="w-full rounded-xl border-3 border-ink bg-paper p-2.5 font-mono text-center font-bold text-ink shadow-[2px_2px_0_0_var(--ink)] focus:outline-none focus:bg-white"
-                        />
-                      </label>
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                      <ComicNumberField
+                        label="Coefficient a"
+                        value={linA}
+                        onChange={setLinA}
+                        step={1}
+                        allowNegative
+                        compact
+                        align="center"
+                        slider={{ min: -15, max: 15, step: 1 }}
+                      />
+                      <ComicNumberField
+                        label="Constant b"
+                        value={linB}
+                        onChange={setLinB}
+                        step={1}
+                        allowNegative
+                        compact
+                        align="center"
+                        slider={{ min: -25, max: 25, step: 1 }}
+                      />
+                      <ComicNumberField
+                        label="Equals c"
+                        value={linC}
+                        onChange={setLinC}
+                        step={1}
+                        allowNegative
+                        compact
+                        align="center"
+                        slider={{ min: -50, max: 50, step: 1 }}
+                      />
                     </div>
 
                     <div className="rounded-xl border-4 border-ink bg-mustard p-5 shadow-[4px_4px_0_0_var(--ink)]">
@@ -575,34 +575,37 @@ export function MathsCalculator({ activeMode }: MathsCalculatorProps = {}) {
 
                 return (
                   <div className="space-y-4">
-                    <div className="grid grid-cols-3 gap-3">
-                      <label className="block space-y-1">
-                        <span className="font-comic text-xs font-bold text-ink">Coefficient a</span>
-                        <input
-                          type="number"
-                          value={quadA}
-                          onChange={(e) => setQuadA(e.target.value)}
-                          className="w-full rounded-xl border-3 border-ink bg-paper p-2.5 font-mono text-center font-bold text-ink shadow-[2px_2px_0_0_var(--ink)] focus:outline-none focus:bg-white"
-                        />
-                      </label>
-                      <label className="block space-y-1">
-                        <span className="font-comic text-xs font-bold text-ink">Coefficient b</span>
-                        <input
-                          type="number"
-                          value={quadB}
-                          onChange={(e) => setQuadB(e.target.value)}
-                          className="w-full rounded-xl border-3 border-ink bg-paper p-2.5 font-mono text-center font-bold text-ink shadow-[2px_2px_0_0_var(--ink)] focus:outline-none focus:bg-white"
-                        />
-                      </label>
-                      <label className="block space-y-1">
-                        <span className="font-comic text-xs font-bold text-ink">Constant c</span>
-                        <input
-                          type="number"
-                          value={quadC}
-                          onChange={(e) => setQuadC(e.target.value)}
-                          className="w-full rounded-xl border-3 border-ink bg-paper p-2.5 font-mono text-center font-bold text-ink shadow-[2px_2px_0_0_var(--ink)] focus:outline-none focus:bg-white"
-                        />
-                      </label>
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                      <ComicNumberField
+                        label="Coefficient a"
+                        value={quadA}
+                        onChange={setQuadA}
+                        step={1}
+                        allowNegative
+                        compact
+                        align="center"
+                        slider={{ min: -10, max: 10, step: 1 }}
+                      />
+                      <ComicNumberField
+                        label="Coefficient b"
+                        value={quadB}
+                        onChange={setQuadB}
+                        step={1}
+                        allowNegative
+                        compact
+                        align="center"
+                        slider={{ min: -20, max: 20, step: 1 }}
+                      />
+                      <ComicNumberField
+                        label="Constant c"
+                        value={quadC}
+                        onChange={setQuadC}
+                        step={1}
+                        allowNegative
+                        compact
+                        align="center"
+                        slider={{ min: -25, max: 25, step: 1 }}
+                      />
                     </div>
 
                     {err ? (
