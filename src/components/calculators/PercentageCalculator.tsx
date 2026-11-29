@@ -7,6 +7,7 @@ import {
   calcPercentDifference,
 } from "@/lib/percentage";
 import { playClickSound } from "@/lib/sounds";
+import { ComicNumberField } from "@/components/ui/ComicNumberField";
 import { Percent, Sparkles, ArrowRight, Tag, TrendingUp } from "lucide-react";
 
 export type PercentageMode = "percentOf" | "whatPercent" | "change" | "discount" | "diff";
@@ -96,34 +97,24 @@ export function PercentageCalculator({ activeMode }: PercentageCalculatorProps =
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <label className="block space-y-1">
-                  <span className="font-comic text-xs font-bold uppercase text-ink">
-                    Percentage (P %)
-                  </span>
-                  <div className="relative">
-                    <input
-                      type="number"
-                      value={m1Percent}
-                      onChange={(e) => setM1Percent(e.target.value)}
-                      className="w-full rounded-xl border-3 border-ink bg-parchment pl-4 pr-10 py-3 font-mono text-lg font-bold text-ink shadow-[3px_3px_0_0_var(--ink)] outline-none focus:bg-white"
-                    />
-                    <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 font-comic font-black text-ink select-none text-base">
-                      %
-                    </span>
-                  </div>
-                </label>
+                <ComicNumberField
+                  label="Percentage (P %)"
+                  value={m1Percent}
+                  onChange={setM1Percent}
+                  step={1}
+                  min={0}
+                  suffix="%"
+                  slider={{ min: 0, max: 100, step: 1 }}
+                />
 
-                <label className="block space-y-1">
-                  <span className="font-comic text-xs font-bold uppercase text-ink">
-                    Total Amount (X)
-                  </span>
-                  <input
-                    type="number"
-                    value={m1Total}
-                    onChange={(e) => setM1Total(e.target.value)}
-                    className="w-full rounded-xl border-3 border-ink bg-parchment px-4 py-3 font-mono text-lg font-bold text-ink shadow-[3px_3px_0_0_var(--ink)] outline-none focus:bg-white"
-                  />
-                </label>
+                <ComicNumberField
+                  label="Total Amount (X)"
+                  value={m1Total}
+                  onChange={setM1Total}
+                  step={10}
+                  allowNegative
+                  quickAddChips={[10, 50, 100, 500]}
+                />
               </div>
 
               {/* Quick Percent Presets */}
@@ -180,29 +171,21 @@ export function PercentageCalculator({ activeMode }: PercentageCalculatorProps =
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <label className="block space-y-1">
-                  <span className="font-comic text-xs font-bold uppercase text-ink">
-                    Part Value (X)
-                  </span>
-                  <input
-                    type="number"
-                    value={m2Part}
-                    onChange={(e) => setM2Part(e.target.value)}
-                    className="w-full rounded-xl border-3 border-ink bg-parchment px-4 py-3 font-mono text-lg font-bold text-ink shadow-[3px_3px_0_0_var(--ink)] outline-none focus:bg-white"
-                  />
-                </label>
+                <ComicNumberField
+                  label="Part Value (X)"
+                  value={m2Part}
+                  onChange={setM2Part}
+                  step={1}
+                  quickAddChips={[1, 10, 50]}
+                />
 
-                <label className="block space-y-1">
-                  <span className="font-comic text-xs font-bold uppercase text-ink">
-                    Total Value (Y)
-                  </span>
-                  <input
-                    type="number"
-                    value={m2Total}
-                    onChange={(e) => setM2Total(e.target.value)}
-                    className="w-full rounded-xl border-3 border-ink bg-parchment px-4 py-3 font-mono text-lg font-bold text-ink shadow-[3px_3px_0_0_var(--ink)] outline-none focus:bg-white"
-                  />
-                </label>
+                <ComicNumberField
+                  label="Total Value (Y)"
+                  value={m2Total}
+                  onChange={setM2Total}
+                  step={10}
+                  quickAddChips={[10, 50, 100]}
+                />
               </div>
 
               <div className="rounded-xl border-4 border-ink bg-hero-blue p-5 text-paper shadow-[4px_4px_0_0_var(--ink)]">
@@ -242,29 +225,23 @@ export function PercentageCalculator({ activeMode }: PercentageCalculatorProps =
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <label className="block space-y-1">
-                  <span className="font-comic text-xs font-bold uppercase text-ink">
-                    Starting Value (Initial)
-                  </span>
-                  <input
-                    type="number"
-                    value={m3Initial}
-                    onChange={(e) => setM3Initial(e.target.value)}
-                    className="w-full rounded-xl border-3 border-ink bg-parchment px-4 py-3 font-mono text-lg font-bold text-ink shadow-[3px_3px_0_0_var(--ink)] outline-none focus:bg-white"
-                  />
-                </label>
+                <ComicNumberField
+                  label="Starting Value (Initial)"
+                  value={m3Initial}
+                  onChange={setM3Initial}
+                  step={5}
+                  allowNegative
+                  quickAddChips={[10, 50, 100]}
+                />
 
-                <label className="block space-y-1">
-                  <span className="font-comic text-xs font-bold uppercase text-ink">
-                    Ending Value (Final)
-                  </span>
-                  <input
-                    type="number"
-                    value={m3Final}
-                    onChange={(e) => setM3Final(e.target.value)}
-                    className="w-full rounded-xl border-3 border-ink bg-parchment px-4 py-3 font-mono text-lg font-bold text-ink shadow-[3px_3px_0_0_var(--ink)] outline-none focus:bg-white"
-                  />
-                </label>
+                <ComicNumberField
+                  label="Ending Value (Final)"
+                  value={m3Final}
+                  onChange={setM3Final}
+                  step={5}
+                  allowNegative
+                  quickAddChips={[10, 50, 100]}
+                />
               </div>
 
               <div
@@ -312,34 +289,25 @@ export function PercentageCalculator({ activeMode }: PercentageCalculatorProps =
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <label className="block space-y-1">
-                  <span className="font-comic text-xs font-bold uppercase text-ink">
-                    Original Retail Price ($)
-                  </span>
-                  <input
-                    type="number"
-                    value={m4Price}
-                    onChange={(e) => setM4Price(e.target.value)}
-                    className="w-full rounded-xl border-3 border-ink bg-parchment px-4 py-3 font-mono text-lg font-bold text-ink shadow-[3px_3px_0_0_var(--ink)] outline-none focus:bg-white"
-                  />
-                </label>
+                <ComicNumberField
+                  label="Original Retail Price ($)"
+                  value={m4Price}
+                  onChange={setM4Price}
+                  step={5}
+                  min={0}
+                  suffix="$"
+                  quickAddChips={[10, 25, 50, 100]}
+                />
 
-                <label className="block space-y-1">
-                  <span className="font-comic text-xs font-bold uppercase text-ink">
-                    Discount Rate (%)
-                  </span>
-                  <div className="relative">
-                    <input
-                      type="number"
-                      value={m4Discount}
-                      onChange={(e) => setM4Discount(e.target.value)}
-                      className="w-full rounded-xl border-3 border-ink bg-parchment pl-4 pr-10 py-3 font-mono text-lg font-bold text-ink shadow-[3px_3px_0_0_var(--ink)] outline-none focus:bg-white"
-                    />
-                    <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 font-comic font-black text-ink select-none text-base">
-                      %
-                    </span>
-                  </div>
-                </label>
+                <ComicNumberField
+                  label="Discount Rate (%)"
+                  value={m4Discount}
+                  onChange={setM4Discount}
+                  step={1}
+                  min={0}
+                  suffix="%"
+                  slider={{ min: 0, max: 90, step: 1 }}
+                />
               </div>
 
               {/* Common Discount Presets */}
@@ -408,25 +376,21 @@ export function PercentageCalculator({ activeMode }: PercentageCalculatorProps =
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <label className="block space-y-1">
-                  <span className="font-comic text-xs font-bold uppercase text-ink">Value A</span>
-                  <input
-                    type="number"
-                    value={m5A}
-                    onChange={(e) => setM5A(e.target.value)}
-                    className="w-full rounded-xl border-3 border-ink bg-parchment px-4 py-3 font-mono text-lg font-bold text-ink shadow-[3px_3px_0_0_var(--ink)] outline-none focus:bg-white"
-                  />
-                </label>
+                <ComicNumberField
+                  label="Value A"
+                  value={m5A}
+                  onChange={setM5A}
+                  step={1}
+                  quickAddChips={[5, 10, 50]}
+                />
 
-                <label className="block space-y-1">
-                  <span className="font-comic text-xs font-bold uppercase text-ink">Value B</span>
-                  <input
-                    type="number"
-                    value={m5B}
-                    onChange={(e) => setM5B(e.target.value)}
-                    className="w-full rounded-xl border-3 border-ink bg-parchment px-4 py-3 font-mono text-lg font-bold text-ink shadow-[3px_3px_0_0_var(--ink)] outline-none focus:bg-white"
-                  />
-                </label>
+                <ComicNumberField
+                  label="Value B"
+                  value={m5B}
+                  onChange={setM5B}
+                  step={1}
+                  quickAddChips={[5, 10, 50]}
+                />
               </div>
 
               <div className="rounded-xl border-4 border-ink bg-purple-700 p-5 text-paper shadow-[4px_4px_0_0_var(--ink)]">
