@@ -5,7 +5,8 @@ import {
   type PatioShape,
 } from "@/lib/everyday";
 import { playClickSound } from "@/lib/sounds";
-import { Compass, Square, Circle, LayoutGrid, DollarSign, Copy, Check } from "lucide-react";
+import { ComicNumberField } from "@/components/ui/ComicNumberField";
+import { Compass, Square, Circle, LayoutGrid, Copy, Check } from "lucide-react";
 
 export function PatioCalculator() {
   const [shape, setShape] = useState<PatioShape>("rectangle");
@@ -132,89 +133,75 @@ export function PatioCalculator() {
         {/* Dimension inputs based on shape */}
         {shape === "rectangle" && (
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <label className="block space-y-1">
-              <span className="font-comic text-xs font-bold uppercase text-ink">
-                Patio Length (Feet)
-              </span>
-              <input
-                type="number"
-                value={rectLength}
-                onChange={(e) => setRectLength(e.target.value)}
-                className="w-full rounded-xl border-3 border-ink bg-parchment px-4 py-3 font-mono text-xl font-bold text-ink shadow-[3px_3px_0_0_var(--ink)]"
-              />
-            </label>
-            <label className="block space-y-1">
-              <span className="font-comic text-xs font-bold uppercase text-ink">
-                Patio Width (Feet)
-              </span>
-              <input
-                type="number"
-                value={rectWidth}
-                onChange={(e) => setRectWidth(e.target.value)}
-                className="w-full rounded-xl border-3 border-ink bg-parchment px-4 py-3 font-mono text-xl font-bold text-ink shadow-[3px_3px_0_0_var(--ink)]"
-              />
-            </label>
+            <ComicNumberField
+              label="Patio Length (Feet)"
+              value={rectLength}
+              onChange={setRectLength}
+              step={1}
+              min={1}
+              suffix="ft"
+              slider={{ min: 4, max: 60, step: 1 }}
+            />
+            <ComicNumberField
+              label="Patio Width (Feet)"
+              value={rectWidth}
+              onChange={setRectWidth}
+              step={1}
+              min={1}
+              suffix="ft"
+              slider={{ min: 4, max: 60, step: 1 }}
+            />
           </div>
         )}
 
         {shape === "circle" && (
           <div className="max-w-md">
-            <label className="block space-y-1">
-              <span className="font-comic text-xs font-bold uppercase text-ink">
-                Circle Diameter (Feet)
-              </span>
-              <input
-                type="number"
-                value={circleDiameter}
-                onChange={(e) => setCircleDiameter(e.target.value)}
-                className="w-full rounded-xl border-3 border-ink bg-parchment px-4 py-3 font-mono text-xl font-bold text-ink shadow-[3px_3px_0_0_var(--ink)]"
-              />
-            </label>
+            <ComicNumberField
+              label="Circle Diameter (Feet)"
+              value={circleDiameter}
+              onChange={setCircleDiameter}
+              step={1}
+              min={1}
+              suffix="ft"
+              slider={{ min: 4, max: 50, step: 1 }}
+            />
           </div>
         )}
 
         {shape === "l-shape" && (
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            <label className="block space-y-1">
-              <span className="font-comic text-xs font-bold text-ink">
-                Main Section Length (ft)
-              </span>
-              <input
-                type="number"
-                value={lMainLen}
-                onChange={(e) => setLMainLen(e.target.value)}
-                className="w-full rounded-xl border-3 border-ink bg-parchment p-2.5 font-mono font-bold text-ink"
-              />
-            </label>
-            <label className="block space-y-1">
-              <span className="font-comic text-xs font-bold text-ink">Main Section Width (ft)</span>
-              <input
-                type="number"
-                value={lMainWid}
-                onChange={(e) => setLMainWid(e.target.value)}
-                className="w-full rounded-xl border-3 border-ink bg-parchment p-2.5 font-mono font-bold text-ink"
-              />
-            </label>
-            <label className="block space-y-1">
-              <span className="font-comic text-xs font-bold text-ink">
-                Wing Section Length (ft)
-              </span>
-              <input
-                type="number"
-                value={lWingLen}
-                onChange={(e) => setLWingLen(e.target.value)}
-                className="w-full rounded-xl border-3 border-ink bg-parchment p-2.5 font-mono font-bold text-ink"
-              />
-            </label>
-            <label className="block space-y-1">
-              <span className="font-comic text-xs font-bold text-ink">Wing Section Width (ft)</span>
-              <input
-                type="number"
-                value={lWingWid}
-                onChange={(e) => setLWingWid(e.target.value)}
-                className="w-full rounded-xl border-3 border-ink bg-parchment p-2.5 font-mono font-bold text-ink"
-              />
-            </label>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <ComicNumberField
+              label="Main Length (ft)"
+              value={lMainLen}
+              onChange={setLMainLen}
+              step={1}
+              min={1}
+              compact
+            />
+            <ComicNumberField
+              label="Main Width (ft)"
+              value={lMainWid}
+              onChange={setLMainWid}
+              step={1}
+              min={1}
+              compact
+            />
+            <ComicNumberField
+              label="Wing Length (ft)"
+              value={lWingLen}
+              onChange={setLWingLen}
+              step={1}
+              min={1}
+              compact
+            />
+            <ComicNumberField
+              label="Wing Width (ft)"
+              value={lWingWid}
+              onChange={setLWingWid}
+              step={1}
+              min={1}
+              compact
+            />
           </div>
         )}
 
@@ -225,38 +212,32 @@ export function PatioCalculator() {
           </span>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <label className="block space-y-1">
-              <span className="font-comic text-xs font-bold text-ink">Paver Length (Inches)</span>
-              <input
-                type="number"
-                value={paverLenIn}
-                onChange={(e) => setPaverLenIn(e.target.value)}
-                className="w-full rounded-xl border-2 border-ink bg-parchment p-2.5 font-mono font-bold text-ink"
-              />
-            </label>
+            <ComicNumberField
+              label="Paver Length (Inches)"
+              value={paverLenIn}
+              onChange={setPaverLenIn}
+              step={1}
+              min={1}
+              suffix="in"
+            />
 
-            <label className="block space-y-1">
-              <span className="font-comic text-xs font-bold text-ink">Paver Width (Inches)</span>
-              <input
-                type="number"
-                value={paverWidIn}
-                onChange={(e) => setPaverWidIn(e.target.value)}
-                className="w-full rounded-xl border-2 border-ink bg-parchment p-2.5 font-mono font-bold text-ink"
-              />
-            </label>
+            <ComicNumberField
+              label="Paver Width (Inches)"
+              value={paverWidIn}
+              onChange={setPaverWidIn}
+              step={1}
+              min={1}
+              suffix="in"
+            />
 
-            <label className="block space-y-1">
-              <span className="font-comic text-xs font-bold text-ink">
-                Unit Price ($ per paver)
-              </span>
-              <input
-                type="number"
-                step="0.05"
-                value={costPerPaver}
-                onChange={(e) => setCostPerPaver(e.target.value)}
-                className="w-full rounded-xl border-2 border-ink bg-parchment p-2.5 font-mono font-bold text-ink"
-              />
-            </label>
+            <ComicNumberField
+              label="Unit Price ($ per paver)"
+              value={costPerPaver}
+              onChange={setCostPerPaver}
+              step={0.25}
+              min={0}
+              suffix="$"
+            />
           </div>
 
           {/* Quick Paver Sizes */}
