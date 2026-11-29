@@ -1,6 +1,7 @@
 import { useState } from "react";
-import { calculateBmiMetric, calculateBmiImperial, BMI_CATEGORIES } from "@/lib/everyday";
+import { calculateBmiMetric, calculateBmiImperial } from "@/lib/everyday";
 import { playClickSound } from "@/lib/sounds";
+import { ComicNumberField } from "@/components/ui/ComicNumberField";
 import { Activity, AlertCircle, Heart } from "lucide-react";
 
 export function BMICalculator() {
@@ -80,58 +81,58 @@ export function BMICalculator() {
 
         {unitMode === "metric" ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <label className="block space-y-1">
-              <span className="font-comic text-xs font-bold uppercase text-ink">Height (cm)</span>
-              <input
-                type="number"
-                value={heightCm}
-                onChange={(e) => setHeightCm(e.target.value)}
-                className="w-full rounded-xl border-3 border-ink bg-parchment px-4 py-3 font-mono text-xl font-bold text-ink shadow-[3px_3px_0_0_var(--ink)]"
-              />
-            </label>
-            <label className="block space-y-1">
-              <span className="font-comic text-xs font-bold uppercase text-ink">Weight (kg)</span>
-              <input
-                type="number"
-                value={weightKg}
-                onChange={(e) => setWeightKg(e.target.value)}
-                className="w-full rounded-xl border-3 border-ink bg-parchment px-4 py-3 font-mono text-xl font-bold text-ink shadow-[3px_3px_0_0_var(--ink)]"
-              />
-            </label>
+            <ComicNumberField
+              label="Height (cm)"
+              value={heightCm}
+              onChange={setHeightCm}
+              step={1}
+              min={50}
+              suffix="cm"
+              slider={{ min: 100, max: 220, step: 1 }}
+            />
+            <ComicNumberField
+              label="Weight (kg)"
+              value={weightKg}
+              onChange={setWeightKg}
+              step={0.5}
+              min={15}
+              suffix="kg"
+              slider={{ min: 30, max: 180, step: 0.5 }}
+            />
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <label className="block space-y-1">
-              <span className="font-comic text-xs font-bold uppercase text-ink">Height (Feet)</span>
-              <input
-                type="number"
-                value={heightFt}
-                onChange={(e) => setHeightFt(e.target.value)}
-                className="w-full rounded-xl border-3 border-ink bg-parchment px-4 py-3 font-mono text-xl font-bold text-ink shadow-[3px_3px_0_0_var(--ink)]"
-              />
-            </label>
-            <label className="block space-y-1">
-              <span className="font-comic text-xs font-bold uppercase text-ink">
-                Height (Inches)
-              </span>
-              <input
-                type="number"
-                value={heightIn}
-                onChange={(e) => setHeightIn(e.target.value)}
-                className="w-full rounded-xl border-3 border-ink bg-parchment px-4 py-3 font-mono text-xl font-bold text-ink shadow-[3px_3px_0_0_var(--ink)]"
-              />
-            </label>
-            <label className="block space-y-1">
-              <span className="font-comic text-xs font-bold uppercase text-ink">
-                Weight (Pounds / lbs)
-              </span>
-              <input
-                type="number"
-                value={weightLbs}
-                onChange={(e) => setWeightLbs(e.target.value)}
-                className="w-full rounded-xl border-3 border-ink bg-parchment px-4 py-3 font-mono text-xl font-bold text-ink shadow-[3px_3px_0_0_var(--ink)]"
-              />
-            </label>
+            <ComicNumberField
+              label="Height (Feet)"
+              value={heightFt}
+              onChange={setHeightFt}
+              step={1}
+              min={1}
+              max={9}
+              allowDecimal={false}
+              suffix="ft"
+              slider={{ min: 3, max: 7, step: 1 }}
+            />
+            <ComicNumberField
+              label="Height (Inches)"
+              value={heightIn}
+              onChange={setHeightIn}
+              step={1}
+              min={0}
+              max={11}
+              allowDecimal={false}
+              suffix="in"
+              slider={{ min: 0, max: 11, step: 1 }}
+            />
+            <ComicNumberField
+              label="Weight (Pounds / lbs)"
+              value={weightLbs}
+              onChange={setWeightLbs}
+              step={1}
+              min={20}
+              suffix="lbs"
+              slider={{ min: 70, max: 350, step: 1 }}
+            />
           </div>
         )}
 
