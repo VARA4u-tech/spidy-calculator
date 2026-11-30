@@ -41,8 +41,14 @@ export function DartsCalculator({ activeMode }: DartsCalculatorProps = {}) {
     };
   }, []);
 
+  const prevActiveModeRef = useRef<typeof activeMode>(activeMode);
   useEffect(() => {
-    if (activeMode && (activeMode === "301" || activeMode === "501")) {
+    if (
+      activeMode &&
+      activeMode !== prevActiveModeRef.current &&
+      (activeMode === "301" || activeMode === "501")
+    ) {
+      prevActiveModeRef.current = activeMode;
       const newTarget = Number(activeMode) as 301 | 501;
       if (game.gameMode !== newTarget) {
         setGame(createDartsGame(newTarget, ["Spidy", "Goblin"], 3));
