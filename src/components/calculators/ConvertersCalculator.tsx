@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { convertUnits, CATEGORY_MAP, type UnitCategory } from "@/lib/conversions";
 import { playClickSound } from "@/lib/sounds";
 import { ComicNumberField } from "@/components/ui/ComicNumberField";
@@ -7,6 +7,7 @@ import { Ruler, Scale, Box, Thermometer, Gauge, Clock, ArrowLeftRight } from "lu
 export interface ConvertersCalculatorProps {
   initialTab?: UnitCategory | undefined;
   activeMode?: UnitCategory | undefined;
+  onModeChange?: ((mode: UnitCategory) => void) | undefined;
 }
 
 const TABS: { id: UnitCategory; label: string; icon: typeof Ruler }[] = [
@@ -21,6 +22,7 @@ const TABS: { id: UnitCategory; label: string; icon: typeof Ruler }[] = [
 export function ConvertersCalculator({
   initialTab = "length",
   activeMode,
+  onModeChange,
 }: ConvertersCalculatorProps) {
   const [activeTab, setActiveTab] = useState<UnitCategory>(activeMode ?? initialTab);
   const [inputValue, setInputValue] = useState<string>("10");
@@ -31,34 +33,51 @@ export function ConvertersCalculator({
   const [fromUnit, setFromUnit] = useState<string>(units[0]?.id ?? "");
   const [toUnit, setToUnit] = useState<string>(units[1]?.id ?? units[0]?.id ?? "");
 
-  const handleTabChange = (tab: UnitCategory) => {
-    playClickSound();
+  const applyCategory = (tab: UnitCategory) => {
     setActiveTab(tab);
     const newUnits = CATEGORY_MAP[tab].units;
     setFromUnit(newUnits[0]?.id ?? "");
     setToUnit(newUnits[1]?.id ?? newUnits[0]?.id ?? "");
   };
 
+  const handleTabChange = (tab: UnitCategory) => {
+    playClickSound();
+    applyCategory(tab);
+    onModeChange?.(tab);
+  };
+
+  const prevActiveModeRef = useRef<UnitCategory | undefined>(activeMode);
   useEffect(() => {
-    if (activeMode && activeMode !== activeTab) {
-      handleTabChange(activeMode);
+    if (activeMode && activeMode !== prevActiveModeRef.current) {
+      prevActiveModeRef.current = activeMode;
+      applyCategory(activeMode);
     }
-  }, [activeMode, activeTab]);
+  }, [activeMode]);
+
+  // Always guarantee fromUnit / toUnit belong to the active category during render
+  const safeFromUnit = units.some((u) => u.id === fromUnit) ? fromUnit : (units[0]?.id ?? "");
+  const safeToUnit = units.some((u) => u.id === toUnit)
+    ? toUnit
+    : (units[1]?.id ?? units[0]?.id ?? "");
 
   const handleSwap = () => {
     playClickSound();
-    const temp = fromUnit;
-    setFromUnit(toUnit);
-    setToUnit(temp);
+    setFromUnit(safeToUnit);
+    setToUnit(safeFromUnit);
   };
 
   const numVal = parseFloat(inputValue);
-  const conversionResult = convertUnits(activeTab, isNaN(numVal) ? 0 : numVal, fromUnit, toUnit);
+  const conversionResult = convertUnits(
+    activeTab,
+    isNaN(numVal) ? 0 : numVal,
+    safeFromUnit,
+    safeToUnit,
+  );
 
   return (
     <div className="mx-auto w-full max-w-4xl space-y-6">
-      {/* Category Navigation Pills (< lg on mobile only; desktop controls modes via Spider-Rail) */}
-      <div className="flex flex-wrap gap-2 border-b-4 border-ink pb-4 lg:hidden">
+      {/* 6 Converter Type Pills — Visible across mobile, tablet, and desktop */}
+      <div className="flex flex-wrap gap-2 border-b-4 border-ink pb-4">
         {TABS.map((tab) => {
           const Icon = tab.icon;
           const isActive = activeTab === tab.id;
@@ -67,7 +86,8 @@ export function ConvertersCalculator({
               key={tab.id}
               type="button"
               onClick={() => handleTabChange(tab.id)}
-              className={`inline-flex items-center gap-1.5 rounded-xl border-3 border-ink px-3.5 py-2 font-comic text-xs sm:text-sm font-bold tracking-wide transition-all ${
+              aria-pressed={isActive}
+              className={`inline-flex items-center gap-1.5 rounded-xl border-3 border-ink px-3.5 py-2 font-comic text-xs sm:text-sm font-bold tracking-wide transition-all cursor-pointer ${
                 isActive
                   ? "bg-hero-blue text-paper shadow-[4px_4px_0_0_var(--ink)] -translate-y-0.5"
                   : "bg-paper text-ink shadow-[2px_2px_0_0_var(--ink)] hover:bg-mustard/30 hover:-translate-y-0.5"
@@ -109,9 +129,10 @@ export function ConvertersCalculator({
               quickAddChips={activeTab === "temperature" ? [-10, -1, 1, 10] : [1, 10, 50, 100]}
             />
             <select
-              value={fromUnit}
+              aria-label="From unit"
+              value={safeFromUnit}
               onChange={(e) => setFromUnit(e.target.value)}
-              className="w-full rounded-xl border-3 border-ink bg-paper px-3 py-2.5 font-comic text-sm font-bold text-ink shadow-[3px_3px_0_0_var(--ink)] outline-none"
+              className="w-full rounded-xl border-3 border-ink bg-paper px-3 py-2.5 font-comic text-sm font-bold text-ink shadow-[3px_3px_0_0_var(--ink)] outline-none cursor-pointer"
             >
               {units.map((u) => (
                 <option key={u.id} value={u.id}>
@@ -128,7 +149,7 @@ export function ConvertersCalculator({
               onClick={handleSwap}
               aria-label="Swap from and to units"
               title="Swap units"
-              className="group flex h-12 w-12 items-center justify-center rounded-2xl border-3 border-ink bg-mustard shadow-[3px_3px_0_0_var(--ink)] transition-all hover:scale-105 active:scale-95"
+              className="group flex h-12 w-12 items-center justify-center rounded-2xl border-3 border-ink bg-mustard shadow-[3px_3px_0_0_var(--ink)] transition-all hover:scale-105 active:scale-95 cursor-pointer"
             >
               <ArrowLeftRight className="h-5 w-5 text-ink transition-transform group-hover:rotate-180" />
             </button>
@@ -143,9 +164,10 @@ export function ConvertersCalculator({
               {conversionResult.formatted}
             </div>
             <select
-              value={toUnit}
+              aria-label="To unit"
+              value={safeToUnit}
               onChange={(e) => setToUnit(e.target.value)}
-              className="w-full rounded-xl border-3 border-ink bg-paper px-3 py-2.5 font-comic text-sm font-bold text-ink shadow-[3px_3px_0_0_var(--ink)] outline-none"
+              className="w-full rounded-xl border-3 border-ink bg-paper px-3 py-2.5 font-comic text-sm font-bold text-ink shadow-[3px_3px_0_0_var(--ink)] outline-none cursor-pointer"
             >
               {units.map((u) => (
                 <option key={u.id} value={u.id}>
@@ -176,8 +198,8 @@ export function ConvertersCalculator({
           </h3>
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5">
             {units.map((u) => {
-              const res = convertUnits(activeTab, isNaN(numVal) ? 0 : numVal, fromUnit, u.id);
-              const isSelected = u.id === toUnit;
+              const res = convertUnits(activeTab, isNaN(numVal) ? 0 : numVal, safeFromUnit, u.id);
+              const isSelected = u.id === safeToUnit;
               return (
                 <button
                   key={u.id}
@@ -186,7 +208,7 @@ export function ConvertersCalculator({
                     playClickSound();
                     setToUnit(u.id);
                   }}
-                  className={`text-left rounded-xl border-2 border-ink p-2.5 transition-all ${
+                  className={`text-left rounded-xl border-2 border-ink p-2.5 transition-all cursor-pointer ${
                     isSelected
                       ? "bg-mustard font-bold shadow-[3px_3px_0_0_var(--ink)] -translate-y-0.5"
                       : "bg-parchment hover:bg-mustard/30 shadow-[2px_2px_0_0_var(--ink)]"
