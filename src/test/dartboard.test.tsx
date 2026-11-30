@@ -11,11 +11,11 @@ describe("DartsCalculator interactive 2D dartboard", () => {
   it("renders the clickable 2D dartboard with all sectors, outer bull, and bullseye by default", () => {
     render(<DartsCalculator />);
 
-    expect(screen.getByRole("img", { name: /interactive 2d pop-art dartboard/i })).toBeDefined();
-    expect(screen.getByRole("button", { name: /bullseye \(50 points\)/i })).toBeDefined();
-    expect(screen.getByRole("button", { name: /outer bull \(25 points\)/i })).toBeDefined();
-    expect(screen.getByRole("button", { name: /triple 20 \(60 points\)/i })).toBeDefined();
-    expect(screen.getByRole("button", { name: /double 16 \(32 points\)/i })).toBeDefined();
+    expect(screen.getByLabelText(/interactive 2d pop-art dartboard/i)).toBeDefined();
+    expect(screen.getByLabelText(/bullseye \(50 points\)/i).getAttribute("role")).toBe("button");
+    expect(screen.getByLabelText(/outer bull \(25 points\)/i).getAttribute("role")).toBe("button");
+    expect(screen.getByLabelText(/triple 20 \(60 points\)/i).getAttribute("role")).toBe("button");
+    expect(screen.getByLabelText(/double 16 \(32 points\)/i).getAttribute("role")).toBe("button");
     expect(DARTBOARD_SECTORS).toHaveLength(20);
   });
 
@@ -23,7 +23,7 @@ describe("DartsCalculator interactive 2D dartboard", () => {
     render(<DartsCalculator />);
 
     expect(screen.getByText(/SPIDY'S TURN \(DART 1 OF 3\)/i)).toBeDefined();
-    const triple20 = screen.getByRole("button", { name: /triple 20 \(60 points\)/i });
+    const triple20 = screen.getByLabelText(/triple 20 \(60 points\)/i);
 
     fireEvent.click(triple20);
     expect(screen.getByText(/SPIDY'S TURN \(DART 2 OF 3\)/i)).toBeDefined();
@@ -44,8 +44,8 @@ describe("DartsCalculator interactive 2D dartboard", () => {
   it("supports Bullseye, Outer Bull, and undoing a mis-tapped dart", () => {
     render(<DartsCalculator activeMode="301" />);
 
-    const bullseye = screen.getByRole("button", { name: /bullseye \(50 points\)/i });
-    const outerBull = screen.getByRole("button", { name: /outer bull \(25 points\)/i });
+    const bullseye = screen.getByLabelText(/bullseye \(50 points\)/i);
+    const outerBull = screen.getByLabelText(/outer bull \(25 points\)/i);
 
     fireEvent.click(bullseye);
     expect(screen.getByText("251")).toBeDefined(); // 301 - 50

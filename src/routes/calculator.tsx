@@ -412,7 +412,19 @@ function CalculatorPage() {
             )}
 
             {activeCategory === "converters" && (
-              <ConvertersCalculator activeMode={activeSubMode as UnitCategory | undefined} />
+              <ConvertersCalculator
+                activeMode={activeSubMode as UnitCategory | undefined}
+                onModeChange={(mode) => {
+                  setActiveSubMode(mode);
+                  navigate({
+                    search: {
+                      category: "converters",
+                      mode,
+                    },
+                    replace: true,
+                  });
+                }}
+              />
             )}
 
             {activeCategory === "maths" && (
