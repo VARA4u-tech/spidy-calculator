@@ -7,7 +7,7 @@ import {
   useReducedMotion,
   useScroll,
 } from "framer-motion";
-import { Star, GitFork, Download } from "lucide-react";
+import { Star, GitFork, Download, MonitorDown, Github } from "lucide-react";
 import { Starburst, Web } from "@/components/comic";
 import { sfxToggle, playSpiderManSound } from "@/lib/sounds";
 import { usePwaInstall } from "@/lib/pwa-install";
@@ -133,51 +133,41 @@ export function Navbar() {
             </span>
           </Link>
 
-          {/* Desktop Navigation: Product Exploration + Standout Hero Primary CTA */}
-          <div className="hidden items-center gap-3 md:flex lg:gap-4 shrink-0">
-            {/* Feature Exploration Links */}
-            <div className="flex items-center gap-2 lg:gap-2.5">
-              <a
-                href="/#powers"
-                onClick={(e) => handleSectionClick(e, "powers")}
-                aria-current={isSectionActive("powers") ? "page" : undefined}
-                className={`group relative inline-flex items-center gap-1 rounded-lg border-2 border-ink px-3 py-1.5 text-xs font-comic tracking-wide lg:px-4 lg:py-1.5 lg:text-sm select-none cursor-pointer transition-transform duration-150 hover:-translate-y-0.5 focus-visible:outline-4 focus-visible:outline-mustard ${
-                  isSectionActive("powers")
-                    ? "bg-mustard text-ink font-bold -rotate-1 shadow-[3px_3px_0_var(--navy)]"
-                    : "bg-paper text-ink rotate-1 shadow-[3px_3px_0_var(--navy)] hover:bg-mustard/90"
-                }`}
-              >
-                <span>POWERS</span>
-              </a>
+          {/* Zone 2 (Center): Quiet Desktop Section Navigation */}
+          <div className="hidden md:flex items-center gap-5 lg:gap-7">
+            {(
+              [
+                { id: "powers", label: "POWERS" },
+                { id: "how-it-works", label: "HOW IT WORKS" },
+                { id: "faq", label: "FAQ" },
+              ] as const
+            ).map((item) => {
+              const active = isSectionActive(item.id);
+              return (
+                <a
+                  key={item.id}
+                  href={`/#${item.id}`}
+                  onClick={(e) => handleSectionClick(e, item.id)}
+                  aria-current={active ? "page" : undefined}
+                  className={`relative py-1 font-comic text-sm lg:text-base tracking-wider select-none cursor-pointer transition-colors duration-150 focus-visible:outline-4 focus-visible:outline-mustard ${
+                    active ? "text-mustard font-bold" : "text-paper/80 hover:text-mustard"
+                  }`}
+                >
+                  <span>{item.label}</span>
+                  <span
+                    aria-hidden
+                    className={`absolute inset-x-0 -bottom-0.5 h-0.5 rounded-full bg-mustard transition-transform duration-150 origin-left ${
+                      active ? "scale-x-100" : "scale-x-0"
+                    }`}
+                  />
+                </a>
+              );
+            })}
+          </div>
 
-              <a
-                href="/#how-it-works"
-                onClick={(e) => handleSectionClick(e, "how-it-works")}
-                aria-current={isSectionActive("how-it-works") ? "page" : undefined}
-                className={`group relative inline-flex items-center gap-1 rounded-lg border-2 border-ink px-3 py-1.5 text-xs font-comic tracking-wide lg:px-4 lg:py-1.5 lg:text-sm select-none cursor-pointer transition-transform duration-150 hover:-translate-y-0.5 focus-visible:outline-4 focus-visible:outline-mustard ${
-                  isSectionActive("how-it-works")
-                    ? "bg-mustard text-ink font-bold -rotate-1 shadow-[3px_3px_0_var(--navy)]"
-                    : "bg-paper text-ink -rotate-1 shadow-[3px_3px_0_var(--navy)] hover:bg-mustard/90"
-                }`}
-              >
-                <span>HOW IT WORKS</span>
-              </a>
-
-              <a
-                href="/#faq"
-                onClick={(e) => handleSectionClick(e, "faq")}
-                aria-current={isSectionActive("faq") ? "page" : undefined}
-                className={`group relative inline-flex items-center gap-1 rounded-lg border-2 border-ink px-3 py-1.5 text-xs font-comic tracking-wide lg:px-4 lg:py-1.5 lg:text-sm select-none cursor-pointer transition-transform duration-150 hover:-translate-y-0.5 focus-visible:outline-4 focus-visible:outline-mustard ${
-                  isSectionActive("faq")
-                    ? "bg-mustard text-ink font-bold rotate-1 shadow-[3px_3px_0_var(--navy)]"
-                    : "bg-paper text-ink rotate-1 shadow-[3px_3px_0_var(--navy)] hover:bg-mustard/90"
-                }`}
-              >
-                <span>FAQ</span>
-              </a>
-            </div>
-
-            {/* PWA Install Pill (hidden when already installed) */}
+          {/* Zone 3 (Right): Compact Subtle Utilities + Single Primary CTA */}
+          <div className="hidden items-center gap-2 md:flex lg:gap-2.5 shrink-0">
+            {/* Compact PWA Install Icon Button (hidden when already installed) */}
             {!isInstalled && (
               <button
                 type="button"
@@ -185,28 +175,30 @@ export function Navbar() {
                   sfxToggle();
                   void triggerInstall();
                 }}
+                aria-label="Install app"
                 title="Install Spidy Calculator as an offline app"
-                className="hidden lg:inline-flex items-center gap-1.5 rounded-lg border-2 border-ink bg-emerald-500 px-3 py-1.5 text-xs lg:text-sm font-comic font-bold tracking-wide text-ink shadow-[3px_3px_0_var(--navy)] select-none cursor-pointer transition-transform duration-150 hover:-translate-y-0.5 hover:bg-emerald-400 active:translate-y-0"
+                className="group inline-flex h-9 w-9 items-center justify-center rounded-lg border border-paper/25 bg-paper/10 text-paper/90 select-none cursor-pointer transition-colors duration-150 hover:border-mustard hover:bg-paper/15 hover:text-mustard focus-visible:outline-2 focus-visible:outline-mustard"
               >
-                <Download className="h-4 w-4 stroke-[2.5]" />
-                <span>INSTALL APP</span>
+                <MonitorDown className="h-4 w-4 text-emerald-400 transition-transform group-hover:scale-110" />
               </button>
             )}
 
-            {/* GitHub Star Repo Action */}
+            {/* Compact GitHub Repository Icon Button */}
             <a
               href="https://github.com/VARA4u-tech/spidy-calculator"
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => sfxToggle()}
-              title="Star spidy-calculator on GitHub"
-              className="group relative inline-flex items-center gap-1.5 rounded-lg border-2 border-ink bg-mustard px-3 py-1.5 text-xs font-comic font-bold tracking-wide text-ink shadow-[3px_3px_0_var(--navy)] select-none cursor-pointer transition-transform duration-150 hover:-translate-y-0.5 hover:bg-mustard/90 active:translate-y-0 lg:px-3.5 lg:py-1.5 lg:text-sm"
+              aria-label="Star repository on GitHub"
+              title="View & Star spidy-calculator on GitHub ⭐"
+              className="group inline-flex h-9 w-9 items-center justify-center rounded-lg border border-paper/25 bg-paper/10 text-paper/90 select-none cursor-pointer transition-colors duration-150 hover:border-mustard hover:bg-paper/15 hover:text-mustard focus-visible:outline-2 focus-visible:outline-mustard"
             >
-              <Star className="h-4 w-4 fill-amber-500 text-ink transition-transform group-hover:scale-110" />
-              <span>STAR REPO</span>
+              <Github className="h-4 w-4 transition-transform group-hover:scale-110" />
             </a>
 
-            {/* Primary Action Hero Button */}
+            <span aria-hidden className="mx-0.5 hidden h-5 w-px bg-paper/20 lg:inline-block" />
+
+            {/* Single Hero Primary CTA */}
             <Link
               to="/calculator"
               onClick={() => {
