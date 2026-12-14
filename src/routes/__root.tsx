@@ -17,6 +17,7 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { pwaRelease, startPwaUpdates } from "../lib/pwa";
 import { Navbar } from "@/components/Navbar";
 import { AboutDeveloper } from "@/components/AboutDeveloper";
+import { PwaInstallUI } from "@/components/PwaInstallUI";
 
 const loadMotionFeatures = () => import("framer-motion").then(({ domAnimation }) => domAnimation);
 
@@ -143,6 +144,7 @@ function RootComponent() {
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
       {!isCalculator && <AboutDeveloper />}
+      <PwaInstallUI />
     </QueryClientProvider>
   );
 }
