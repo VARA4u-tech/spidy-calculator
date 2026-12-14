@@ -23,8 +23,11 @@ import {
   BookOpen,
   Star,
   GitFork,
+  Download,
+  CheckCircle2,
 } from "lucide-react";
 import { Starburst, Web } from "@/components/comic";
+import { usePwaInstall } from "@/lib/pwa-install";
 import {
   sfxClick,
   sfxToggle,
@@ -61,6 +64,7 @@ export function AboutDeveloper() {
   const reduce = useReducedMotion();
   const navigate = useNavigate();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const { isInstalled, triggerInstall } = usePwaInstall();
 
   // Initialize sound state & listen for cross-component sound changes
   useEffect(() => {
@@ -742,6 +746,50 @@ export function AboutDeveloper() {
                   </div>
                   <span className="font-mono text-xs font-bold text-hero-red">➔</span>
                 </button>
+
+                {/* Install PWA App Quick Action */}
+                {isInstalled ? (
+                  <div className="w-full flex items-center justify-between rounded-xl border-2 border-ink bg-emerald-600/15 p-2.5 text-left shadow-[2px_2px_0_var(--ink)]">
+                    <div className="flex items-center gap-2.5">
+                      <span className="grid h-8 w-8 place-items-center rounded-lg border-2 border-ink bg-emerald-600 text-paper shadow-[1px_1px_0_var(--ink)]">
+                        <CheckCircle2 className="h-4 w-4" />
+                      </span>
+                      <div>
+                        <p className="font-comic text-sm text-ink leading-tight">
+                          App Installed (PWA)
+                        </p>
+                        <p className="font-mono text-[10px] text-emerald-800 font-bold">
+                          ✓ Running offline-ready standalone mode
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      sfxClick();
+                      setIsOpen(false);
+                      void triggerInstall();
+                    }}
+                    className="w-full flex items-center justify-between rounded-xl border-2 border-ink bg-paper p-2.5 text-left shadow-[2px_2px_0_var(--ink)] hover:bg-emerald-500/20 transition-transform hover:-translate-y-0.5 cursor-pointer"
+                  >
+                    <div className="flex items-center gap-2.5">
+                      <span className="grid h-8 w-8 place-items-center rounded-lg border-2 border-ink bg-emerald-600 text-paper shadow-[1px_1px_0_var(--ink)]">
+                        <Download className="h-4 w-4" />
+                      </span>
+                      <div>
+                        <p className="font-comic text-sm text-ink leading-tight">Install as App</p>
+                        <p className="font-mono text-[10px] text-ink/70">
+                          Home screen shortcut · Offline mode
+                        </p>
+                      </div>
+                    </div>
+                    <span className="font-mono text-[11px] font-bold bg-emerald-600/15 text-emerald-800 px-2 py-0.5 rounded border border-emerald-700/30">
+                      INSTALL
+                    </span>
+                  </button>
+                )}
 
                 {/* 2. Toggle Sound Effects (SFX) */}
                 <button
