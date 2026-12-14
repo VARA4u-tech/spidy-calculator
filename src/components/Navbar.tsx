@@ -7,14 +7,16 @@ import {
   useReducedMotion,
   useScroll,
 } from "framer-motion";
-import { Star, GitFork } from "lucide-react";
+import { Star, GitFork, Download } from "lucide-react";
 import { Starburst, Web } from "@/components/comic";
 import { sfxToggle, playSpiderManSound } from "@/lib/sounds";
+import { usePwaInstall } from "@/lib/pwa-install";
 
 export function Navbar() {
   const location = useRouterState({ select: (s) => s.location });
   const pathname = location.pathname;
   const hash = location.hash;
+  const { isInstalled, triggerInstall } = usePwaInstall();
 
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -175,6 +177,22 @@ export function Navbar() {
               </a>
             </div>
 
+            {/* PWA Install Pill (hidden when already installed) */}
+            {!isInstalled && (
+              <button
+                type="button"
+                onClick={() => {
+                  sfxToggle();
+                  void triggerInstall();
+                }}
+                title="Install Spidy Calculator as an offline app"
+                className="hidden lg:inline-flex items-center gap-1.5 rounded-lg border-2 border-ink bg-emerald-500 px-3 py-1.5 text-xs lg:text-sm font-comic font-bold tracking-wide text-ink shadow-[3px_3px_0_var(--navy)] select-none cursor-pointer transition-transform duration-150 hover:-translate-y-0.5 hover:bg-emerald-400 active:translate-y-0"
+              >
+                <Download className="h-4 w-4 stroke-[2.5]" />
+                <span>INSTALL APP</span>
+              </button>
+            )}
+
             {/* GitHub Star Repo Action */}
             <a
               href="https://github.com/VARA4u-tech/spidy-calculator"
@@ -254,6 +272,27 @@ export function Navbar() {
                   <Starburst label="ZAP" className="h-8 w-8 text-[10px]" />
                 </Link>
               </div>
+
+              {/* Install PWA App Card (Mobile Menu — hidden once installed) */}
+              {!isInstalled && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    sfxToggle();
+                    setMenuOpen(false);
+                    void triggerInstall();
+                  }}
+                  className="mb-2.5 w-full flex items-center justify-between rounded-lg border-2 border-ink bg-emerald-500/90 hover:bg-emerald-400 text-ink px-3.5 py-2.5 font-comic text-sm font-bold tracking-wider shadow-[3px_3px_0_var(--ink)] cursor-pointer transition-colors"
+                >
+                  <span className="flex items-center gap-2">
+                    <Download className="h-4 w-4 stroke-[2.5]" />
+                    <span>INSTALL AS APP</span>
+                  </span>
+                  <span className="font-mono text-[10px] font-bold bg-paper px-2 py-0.5 rounded border border-ink">
+                    OFFLINE PWA
+                  </span>
+                </button>
+              )}
 
               {/* GitHub Star & Fork Community Card */}
               <div className="mb-3 rounded-lg border-2 border-ink bg-mustard/25 p-2.5 shadow-[2px_2px_0_var(--ink)]">
