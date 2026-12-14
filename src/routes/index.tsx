@@ -7,13 +7,14 @@ import {
   useReducedMotion,
   MotionConfig,
 } from "framer-motion";
-import { Star, GitFork } from "lucide-react";
+import { Star, GitFork, Download } from "lucide-react";
 import { Web, Starburst } from "@/components/comic";
 import { FAQSection } from "@/components/FAQSection";
 import { Footer } from "@/components/Footer";
 import { FAQS } from "@/lib/faq";
 import { getAbsoluteSiteUrl, getCanonicalUrl } from "@/lib/seo";
 import { playSpiderManSound, sfxToggle } from "@/lib/sounds";
+import { usePwaInstall } from "@/lib/pwa-install";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -139,6 +140,7 @@ const STATS = [
 ] as const;
 
 function Home() {
+  const { isInstalled, triggerInstall } = usePwaInstall();
   const reduce = useReducedMotion();
   const marqueeRef = useRef<HTMLDivElement>(null);
   const stepsRef = useRef<HTMLDivElement>(null);
@@ -301,6 +303,27 @@ function Home() {
               <span>SEE THE POWERS</span>
             </a>
           </motion.div>
+
+          {!isInstalled && (
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.85, duration: 0.4 }}
+              className="mt-4"
+            >
+              <button
+                type="button"
+                onClick={() => {
+                  sfxToggle();
+                  void triggerInstall();
+                }}
+                className="inline-flex items-center gap-2 rounded-full border-2 border-ink bg-paper/95 hover:bg-mustard px-4 py-1.5 font-mono text-xs font-bold text-ink shadow-[3px_3px_0_var(--ink)] transition-colors cursor-pointer"
+              >
+                <Download className="h-3.5 w-3.5 text-hero-red stroke-[2.5]" />
+                <span>Install App (iOS · Android · Desktop) — Works Offline</span>
+              </button>
+            </motion.div>
+          )}
 
           <motion.div
             initial={{ scale: 0, rotate: -30 }}
